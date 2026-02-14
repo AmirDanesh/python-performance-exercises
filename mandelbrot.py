@@ -190,7 +190,7 @@ def mandelbrot_vectorized(xmin, xmax, ymin, ymax, width, height, max_iter):
         escaped = mask & (np.abs(Z) > 2)
         
         # Record iteration count for newly escaped pixels
-        result[escaped] = iteration
+        result[escaped] = iteration + 1
         
         # Update mask: remove escaped pixels
         mask = mask & ~escaped
